@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f1ea">
+  <title>Craft Apps</title>
+  <style>
+    :root {
+      --bg: #f4f1ea; --card: #fffdf8; --ink: #1f1d1a; --muted: #6b665d; --line: #e2ddd2;
+      --grid: #2f7d4f; --word: #2c5aa0; --pdf: #b23a2e;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #171614; --card: #211f1c; --ink: #f1ede5; --muted: #a39d92; --line: #34312c;
+              --grid: #5cb883; --word: #6f9be0; --pdf: #e07264; }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; background: var(--bg); color: var(--ink);
+      font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      display: flex; flex-direction: column; align-items: center; padding: 48px 20px 32px;
+    }
+    header { width: 100%; max-width: 880px; margin-bottom: 28px; }
+    h1 { font-size: 30px; letter-spacing: -0.02em; margin: 0 0 4px; }
+    header p { margin: 0; color: var(--muted); }
+    main {
+      width: 100%; max-width: 880px; display: grid; gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    }
+    a.app {
+      display: flex; flex-direction: column; gap: 14px; padding: 22px; text-decoration: none; color: inherit;
+      background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+      transition: transform .15s ease, border-color .15s ease;
+    }
+    a.app:hover, a.app:focus-visible { transform: translateY(-2px); border-color: var(--accent); outline: none; }
+    a.app:active { transform: scale(.98); }
+    .icon {
+      width: 52px; height: 52px; border-radius: 13px; background: var(--accent);
+      display: grid; place-items: center; color: #fff;
+    }
+    .icon svg { width: 28px; height: 28px; }
+    .name { font-size: 20px; font-weight: 650; margin: 0; }
+    .desc { margin: 2px 0 0; color: var(--muted); font-size: 15px; }
+    .go { margin-top: auto; font-weight: 600; color: var(--accent); font-size: 15px; }
+    .grid { --accent: var(--grid); } .word { --accent: var(--word); } .pdf { --accent: var(--pdf); }
+    footer { width: 100%; max-width: 880px; margin-top: 28px; color: var(--muted); font-size: 13px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Craft Apps</h1>
+    <p>Open-source office apps that run in your browser.</p>
+  </header>
+
+  <main>
+    <a class="app grid" href="/gridcraft/">
+      <span class="icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+          <rect x="3.5" y="4" width="17" height="16" rx="2"/><path d="M3.5 9h17M3.5 14.5h17M9.5 4v16M15 4v16"/>
+        </svg>
+      </span>
+      <div><p class="name">GridCraft</p><p class="desc">Spreadsheets</p></div>
+      <span class="go">Open →</span>
+    </a>
+
+    <a class="app word" href="/wordcraft/">
+      <span class="icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 3.5h8l4 4V20a.5.5 0 0 1-.5.5h-11A.5.5 0 0 1 6 20z"/><path d="M14 3.5V8h4M9 12h6M9 15h6M9 18h4"/>
+        </svg>
+      </span>
+      <div><p class="name">WordCraft</p><p class="desc">Documents</p></div>
+      <span class="go">Open →</span>
+    </a>
+
+    <a class="app pdf" href="/pdfcraft/">
+      <span class="icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 3.5h8l4 4V20a.5.5 0 0 1-.5.5h-11A.5.5 0 0 1 6 20z"/><path d="M14 3.5V8h4M9 11h6M9 14h3"/><rect x="3.5" y="15.5" width="11" height="5" rx="1.2" fill="currentColor" stroke="none"/>
+        </svg>
+      </span>
+      <div><p class="name">PdfCraft</p><p class="desc">View and edit PDFs</p></div>
+      <span class="go">Open →</span>
+    </a>
+  </main>
+
+  <footer>Each app updates itself daily from its official release. First load can take a moment.</footer>
+</body>
+</html>
